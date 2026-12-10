@@ -159,12 +159,14 @@ see the LICENSE file in this repository.
 
 ## Credits
 
-This extension was created by [Benni Mack](https://github.com/bmack) in 2026
-for [b13 GmbH](https://b13.com). It is based on the concept of the extension
-[languagevisibility](https://github.com/AOEpeople/languagevisibility) by AOE
-GmbH, without taking over its code.
+Language Limits was created by Benni Mack and is maintained by
+[b13 GmbH](https://b13.com/?utm_source=readme&utm_medium=referral&utm_campaign=language-limits), Stuttgart, Germany.
 
-[Find more TYPO3 extensions we have developed](https://b13.com/useful-typo3-extensions-from-b13-to-you)
-that help us deliver value in client projects. As part of the way we work, we
-focus on testing and best practices to ensure long-term performance,
-reliability, and results in all our code.
+It is based on the concept of the extension
+[languagevisibility](https://github.com/AOEpeople/languagevisibility) by AOE GmbH,
+without taking over its code.
+
+[Find more TYPO3 extensions we have developed](https://b13.com/typo3-extensions?utm_source=readme&utm_medium=referral&utm_campaign=language-limits)
+that help us deliver value in client projects. As part of our work, we focus on
+testing and best practices to ensure long-term performance, reliability, and
+results in all our code.
