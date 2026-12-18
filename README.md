@@ -14,6 +14,12 @@ translations are handled:
   looked for, and whether a page without translation is shown in the default
   language (`0` in the chain) or results in "page not found".
 
+TYPO3 v15 replaces `fallbackType` with `languageMode`. With
+`languageMode: overlays`, the fallback chain decides for content elements as
+well: untranslated content elements are shown in the default language if `0` is
+in the chain. An existing `fallbackType: fallback` is treated as if `0` was in
+the chain.
+
 Real projects need exceptions for single records: a legal notice that must not
 be shown in one market, a teaser that should appear in English until it is
 translated, a page tree that only exists in some languages.
@@ -109,7 +115,9 @@ Limits are applied by PSR-14 event listeners:
 ### Relation to TYPO3 Core
 
 TYPO3 Core is moving towards one language mode that is driven by the fallback
-chain: the overlay type `LanguageAspect::OVERLAYS_ON` is deprecated
+chain: TYPO3 v15 replaces `fallbackType` with `languageMode`
+([#111386](https://forge.typo3.org/issues/111386)), the overlay type
+`LanguageAspect::OVERLAYS_ON` is deprecated
 ([#111326](https://forge.typo3.org/issues/111326)), and Extbase returns
 records without default language record in fallback mode as TypoScript does
 ([#111329](https://forge.typo3.org/issues/111329)). TYPO3 Core provides the
@@ -124,12 +132,14 @@ records.
   that are removed afterwards. TYPO3 has the same restriction for its own
   overlays. An event to modify the language constraint of `CONTENT` queries
   in TYPO3 Core would allow applying limits in SQL.
-* **"Always" with Extbase and `fallbackType: strict`.** Extbase only fetches
+* **"Always" with Extbase and `fallbackType: strict`** (TYPO3 v15:
+  `languageMode: overlays` without `0` in `fallbacks`)**.** Extbase only fetches
   translated records in this case, so untranslated records cannot be added.
 * **"Always" for pages.** Whether an untranslated page is shown in the default
   language is decided by the fallback chain of the site language (`0` in
   `fallbacks`).
-* **`fallbackType: free`.** Records are fetched in the requested language
+* **`fallbackType: free`** (TYPO3 v15: `languageMode: free`)**.** Records are
+  fetched in the requested language
   directly and are not overlaid, so content element limits do not apply.
 * **Not covered yet:** XML sitemaps of EXT:seo, indexed_search.
 

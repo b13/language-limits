@@ -15,6 +15,7 @@ namespace B13\LanguageLimits\Tests\Functional;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use TYPO3\CMS\Core\Configuration\SiteWriter;
+use TYPO3\CMS\Core\Information\Typo3Version;
 use TYPO3\TestingFramework\Core\Functional\Framework\Frontend\InternalRequest;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 
@@ -52,19 +53,12 @@ final class FrontendRenderingTest extends FunctionalTestCase
 
     public static function contentDataProvider(): array
     {
-        return [
+        $dataSets = [
             // Core shows translated elements only. "Always" adds the untranslated element in the default language.
             'strict' => [
                 'strict',
                 [],
                 ['[DA] Translated element', 'Always element'],
-            ],
-            // Core keeps untranslated elements in the default language. "Translated" and "Fallback" (without
-            // the default language in the fallback chain) remove them.
-            'fallback without default language in chain' => [
-                'fallback',
-                [],
-                ['[DA] Translated element', 'Untranslated element', 'Always element'],
             ],
             // With the default language in the fallback chain, "Fallback" keeps the untranslated element.
             'fallback with default language in chain' => [
@@ -73,6 +67,17 @@ final class FrontendRenderingTest extends FunctionalTestCase
                 ['[DA] Translated element', 'Untranslated element', 'Always element', 'Fallback element'],
             ],
         ];
+        if ((new Typo3Version())->getMajorVersion() < 15) {
+            // Core keeps untranslated elements in the default language. "Translated" and "Fallback" (without
+            // the default language in the fallback chain) remove them. Since TYPO3 v15, untranslated elements
+            // are only kept if the default language is part of the fallback chain.
+            $dataSets['fallback without default language in chain'] = [
+                'fallback',
+                [],
+                ['[DA] Translated element', 'Untranslated element', 'Always element'],
+            ];
+        }
+        return $dataSets;
     }
 
     #[DataProvider('contentDataProvider')]
@@ -168,6 +173,11 @@ final class FrontendRenderingTest extends FunctionalTestCase
 
     private function writeSiteConfiguration(string $fallbackType, array $fallbacks): void
     {
+        // TYPO3 v15 replaces "fallbackType" with "languageMode". Both "strict" and "fallback" are "overlays",
+        // the fallback chain decides whether untranslated records are shown in the default language.
+        $languageMode = (new Typo3Version())->getMajorVersion() < 15
+            ? ['fallbackType' => $fallbackType]
+            : ['languageMode' => 'overlays'];
         $this->get(SiteWriter::class)->write('test', [
             'rootPageId' => 1,
             'base' => 'https://website.local/',
@@ -187,7 +197,7 @@ final class FrontendRenderingTest extends FunctionalTestCase
                     'base' => '/da/',
                     'locale' => 'da_DK.UTF-8',
                     'flag' => 'dk',
-                    'fallbackType' => $fallbackType,
+                    ...$languageMode,
                     'fallbacks' => implode(',', $fallbacks),
                 ],
             ],
