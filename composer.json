@@ -2,6 +2,12 @@
     "name": "b13/language-limits",
     "type": "typo3-cms-extension",
     "description": "Limit in which languages pages and content elements are shown, per record and per language, on top of the fallback chain of the site configuration.",
+    "homepage": "https://b13.com/typo3-extensions/multilingual-typo3?utm_source=packagist&utm_medium=referral&utm_campaign=language-limits#language-limits",
+    "support": {
+        "docs": "https://b13.com/typo3-extensions/multilingual-typo3?utm_source=packagist&utm_medium=referral&utm_campaign=language-limits#language-limits",
+        "source": "https://github.com/b13/language-limits",
+        "issues": "https://github.com/b13/language-limits/issues"
+    },
     "license": "GPL-2.0-or-later",
     "keywords": [
         "TYPO3",
@@ -48,7 +54,7 @@
             "web-dir": ".Build/Web",
             "app-dir": ".Build",
             "extension-key": "language_limits",
-            "version": "0.1.0-dev",
+            "version": "0.1.0",
             "Package": {
                 "providesPackages": {}
             }
